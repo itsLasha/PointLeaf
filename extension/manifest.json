@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "default_locale": "en",
+  "version": "2.0.0",
+  "minimum_chrome_version": "116",
+  "description": "__MSG_description__",
+  "permissions": ["storage"],
+  "optional_permissions": ["notifications"],
+  "host_permissions": ["https://www.twitch.tv/*"],
+  "background": { "service_worker": "worker.js" },
+  "action": {
+    "default_title": "__MSG_name__",
+    "default_popup": "popup.html",
+    "default_icon": {"16":"leaf16.png","32":"leaf32.png","48":"leaf48.png","128":"leaf128.png"}
+  },
+  "icons": {"16":"leaf16.png","32":"leaf32.png","48":"leaf48.png","128":"leaf128.png"},
+  "content_scripts": [{
+    "matches": ["https://www.twitch.tv/*"],
+    "js": ["shared.js","watch.js"],
+    "run_at": "document_idle"
+  }],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self'; base-uri 'none'"
+  }
+}

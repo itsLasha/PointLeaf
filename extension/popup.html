@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PointLeaf</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="leaf48.png" width="34" height="34" alt="">
+  <strong>PointLeaf</strong>
+  <div class="languages"><button id="ru" lang="ru" aria-label="Русский">RU</button><button id="en" lang="en" aria-label="English">EN</button></div>
+  <button id="alerts" class="icon" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v4l2 3H3l2-3ZM10 21h4"/></svg>
+  </button>
+  <button id="refresh" class="icon" title="Обновить" aria-label="Обновить">
+    <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></svg>
+  </button>
+</header>
+<main>
+  <section class="summary">
+    <div><small>Идёт просмотр</small><b id="playing">0</b></div>
+    <div><small>Бонусы <span class="dot"></span></small><b id="ready">0</b></div>
+    <div title="Нажатия расширения с момента запуска браузера"><small>Нажатия</small><b id="clicks">0</b></div>
+  </section>
+  <section class="control">
+    <label><span>Автосбор бонусов</span><input type="checkbox" role="switch" id="auto"></label>
+    <p id="detail"></p>
+    <div id="protection" hidden>
+      <label><span>Защита от выгрузки</span><input type="checkbox" role="switch" id="keep"></label>
+      <p>Оставляет вкладки каналов в памяти при автосборе.</p>
+    </div>
+    <div id="warning" hidden>
+      <p>Правила Twitch запрещают обман системы наград. Автоматизация может создать риск для аккаунта.</p>
+      <div class="row"><button id="back">Отмена</button><button id="enable" class="primary">Включить</button></div>
+    </div>
+  </section>
+  <nav>
+    <button id="live" aria-pressed="true">Вкладки</button>
+    <button id="saved" aria-pressed="false">Избранное</button>
+    <button id="points" aria-pressed="false">Баллы</button>
+    <button id="history" aria-pressed="false">История</button>
+  </nav>
+  <form id="add" hidden>
+    <input id="name" required placeholder="Ник или ссылка на канал" maxlength="150" autocomplete="off" aria-label="Канал">
+    <button class="primary">Добавить</button>
+  </form>
+  <div id="notice" role="status"></div>
+  <p id="hint" hidden></p>
+  <div id="list"></div>
+  <template id="entry">
+    <article>
+      <div class="row">
+        <button class="star icon" title="Добавить в избранное"><svg viewBox="0 0 24 24"><path d="m12 3 2.9 5.9 6.5 1-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4-4.7-4.6 6.5-1Z"/></svg></button>
+        <button class="channel"><strong></strong><span></span></button>
+        <span class="balance"></span>
+        <button class="claim primary" hidden>Забрать</button>
+      </div>
+      <div class="bonus-clock" hidden title="Оценка по 15 минутам просмотра с последнего замеченного сбора. Бонус может появиться раньше или позже.">
+        <div class="row">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span></span><strong role="timer"></strong>
+        </div>
+        <progress hidden aria-label="Время просмотра с последнего бонуса"></progress>
+      </div>
+      <div class="meta"><span></span><span class="gain"></span><button class="pause"></button></div>
+    </article>
+  </template>
+</main>
+<footer>
+ <span>Данные на устройстве</span>
+ <button id="clear">Сбросить</button>
+</footer>
+<div id="confirm" hidden>
+  <p>Удалить избранное, статистику и таймеры, выключить автосбор?</p>
+  <div class="row"><button id="cancelReset">Отмена</button><button id="erase">Удалить</button></div>
+</div>
+<script src="shared.js"></script>
+<script src="strings.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
